@@ -8,12 +8,13 @@ import { BarraNavegacion } from '../componentes/BarraNavegacion';
 export function PaginaPerfil() {
   const { width } = useWindowDimensions();
   const escala = Math.min(width / 375, 1);
+  const mostrarOpcion = (opcion: string) => Alert.alert(opcion, 'Esta opción está lista para conectarse con su función correspondiente.');
   return <SafeAreaView style={estilos.areaSegura}>
     <View style={estilos.contenedor}>
       <View style={{ width: 375 * escala, flex: 1 }}>
         <View style={[estilos.lienzo, { transform: [{ scale: escala }] }]}>
-          <TarjetaPerfil />
-          <PanelOpciones />
+          <TarjetaPerfil alTocarNotificaciones={() => Alert.alert('Notificaciones', 'Tienes 2 notificaciones nuevas.')} />
+          <PanelOpciones alSeleccionarOpcion={mostrarOpcion} />
           <BotonCerrarSesion accion={() => Alert.alert('Logout', 'Sesión cerrada.')} />
         </View>
       </View>
@@ -27,3 +28,4 @@ const estilos = StyleSheet.create({
   contenedor: { flex: 1, justifyContent: 'space-between' },
   lienzo: { width: 375, flex: 1, backgroundColor: '#F6F6F6', transformOrigin: 'top left' },
 });
+
